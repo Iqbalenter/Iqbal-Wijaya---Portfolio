@@ -1,0 +1,263 @@
+@import url('https://fonts.googleapis.com/css2?family=Inria+Serif:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&display=swap');
+
+/* Mempertahankan desain asli - tidak mengubah box-sizing global */
+.navbar-container {
+    position: sticky;
+    z-index: 1000;
+    top: 0;
+}
+
+/* Navbar tetap di atas saat mobile menu terbuka */
+.navbar {
+    position: relative;
+    z-index: 999;
+}
+
+/* Desain asli navbar */
+nav {
+    background-color: #0000;
+}
+
+.navbar {
+    background-color: #000;
+    position: relative;
+}
+
+/* Mempertahankan struktur container asli untuk desktop */
+.container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 15px;
+    max-width: 100%;
+}
+
+/* Mempertahankan desain logo asli */
+.navbar-logo {
+    font-family: "Inria Serif", serif;
+    font-weight: 600;
+    font-style: normal;
+    font-size: 1.5em;
+    margin: 15px 0;
+}
+
+.navbar-logos {
+    text-decoration: none;
+    color: #ffff;
+}
+
+.navbar-logo-image {
+    margin: 0 4px 0 0;
+}
+
+/* Mempertahankan struktur controls asli */
+.navbar-controls {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+/* Mempertahankan styling button asli */
+.btn {
+    padding: 12px 20px;
+    font-weight: 700;
+    background-color: #fff;
+    color: #000;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: all 0.3s ease;
+}
+
+.btn:hover {
+    transform: scale(0.95);
+}
+
+/* Hamburger Menu Styles - Hidden by default (desktop first) */
+.hamburger {
+    display: none;
+    flex-direction: column;
+    cursor: pointer;
+    padding: 0;
+    background: none;
+    border: none;
+    width: 30px;
+    height: 30px;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+.hamburger span {
+    display: block;
+    height: 3px;
+    width: 25px;
+    background-color: #fff;
+    border-radius: 1.5px;
+    transition: all 0.3s ease;
+    position: absolute;
+}
+
+.hamburger span:nth-child(1) {
+    top: 6px;
+}
+
+.hamburger span:nth-child(2) {
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.hamburger span:nth-child(3) {
+    bottom: 6px;
+}
+
+/* Hamburger Active State (X shape) */
+.hamburger.active span:nth-child(1) {
+    top: 50%;
+    transform: translateY(-50%) rotate(45deg);
+}
+
+.hamburger.active span:nth-child(2) {
+    opacity: 0;
+}
+
+.hamburger.active span:nth-child(3) {
+    bottom: 50%;
+    transform: translateY(50%) rotate(-45deg);
+}
+
+/* Mempertahankan desain nav desktop asli */
+.navbar-nav {
+    display: flex;
+    list-style: none;
+    margin: 0;
+}
+
+.nav-item {
+    margin: 0;
+}
+
+/* Mempertahankan styling nav-link asli */
+.nav-link {
+    margin: 0 12px;
+    font-weight: 600;
+    font-size: 1.1em;
+    color: #ffff;
+    text-decoration: none;
+}
+
+/* Mobile Navigation - Full Screen */
+.mobile-nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: #000;
+    transform: translateY(-100%);
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    z-index: 998;
+    overflow-y: auto;
+}
+
+.mobile-nav.active {
+    transform: translateY(0);
+    opacity: 1;
+    visibility: visible;
+}
+
+.mobile-nav-content {
+    padding: 8rem 2rem 2rem 2rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    text-align: center;
+}
+
+.mobile-nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    max-width: 400px;
+}
+
+.mobile-nav li {
+    margin-bottom: 2rem;
+}
+
+.mobile-nav .nav-link {
+    font-size: 1.5em;
+    display: block;
+    padding: 1rem 0;
+    border-bottom: 1px solid #333;
+    margin: 0;
+    transition: color 0.3s ease;
+}
+
+.mobile-nav .nav-link:hover {
+    color: #ccc;
+}
+
+/* Responsive Styles - hanya mengubah di tablet dan mobile */
+@media (max-width: 991px) {
+    .navbar-container {
+        position: sticky;
+        z-index: 1000;
+        top: 0;
+        padding: 0 15px;
+    }
+    /* Tampilkan hamburger di mobile/tablet */
+    .hamburger {
+        display: flex;
+    }
+    
+    /* Sembunyikan desktop navigation di mobile/tablet */
+    .navbar-collapse {
+        display: none !important;
+    }
+    
+    /* Penyesuaian logo untuk mobile */
+    .navbar-logo {
+        font-size: 1.2em;
+        margin: 10px 0;
+    }
+    
+    /* Penyesuaian button untuk mobile */
+    .btn {
+        padding: 12px 16px;
+        font-size: 0.9em;
+    }
+}
+
+/* Desktop - pertahankan semua styling asli */
+@media (min-width: 992px) {
+    .mobile-nav {
+        display: none;
+    }
+    
+    .hamburger {
+        display: none;
+    }
+}
+
+@media (max-width: 600px) {
+    .navbar-container {
+        padding: 0 10px;
+    }
+    
+    .navbar-logo {
+        font-size: 1em;
+        margin: 8px 0;
+    }
+    
+    .btn {
+        padding: 10px 14px;
+        font-size: 0.8em;
+    }
+}

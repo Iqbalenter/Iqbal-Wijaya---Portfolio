@@ -1,0 +1,61 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
+
+.work-content {
+    padding-bottom: 80px;
+    margin-top: 60px;
+    font-family: "Montserrat", sans-serif;
+    font-optical-sizing: auto;
+}
+
+.work-content h2 {
+    color: #ffff;
+    font-size: 3.2em;
+    font-weight: 600;
+}
+
+.work-content h4 {
+    color: #ffff;
+    font-size: 1.2em;
+    font-weight: 600;
+    margin-bottom: 70px;
+}
+
+.work-content .cards {
+    transition: transform 0.3s ease;
+}
+
+.work-content .cards:hover {
+    transform: scale(1.05);
+}
+
+.work-content .cards img {
+    width: 100%;
+    object-fit: cover;
+    height: 600px;
+}
+
+.work-content .cards .cards-body {
+    margin-top: 20px;
+}
+
+.work-content .cards .cards-body h5 {
+    color: #ffff;
+    font-weight: 600;
+}
+
+.work-content .cards .cards-body p {
+    color: #ffff;
+    font-weight: 600;
+    opacity: 0.7;
+}
+
+@media (max-width: 768px) {
+    .work-content {
+        padding: 0 20px 80px 20px;
+    }
+
+    .work-content .cards {
+        margin-bottom: 60px;
+    }
+}
+
