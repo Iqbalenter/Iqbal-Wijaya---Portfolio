@@ -1,3 +1,4 @@
+import { workExperiences } from "../data/workExperiences";
 import { useParams, useNavigate } from "react-router-dom";
 import { useEffect, useState } from "react";
 import Navbar from "../components/Layouts/Navbar";
@@ -12,6 +13,7 @@ const WorkDetail = () => {
 
     // Data experience yang sama seperti di WorkContent
     const experiences = [
+        ...workExperiences,
         {
             id: 1,
             image: "https://raw.githubusercontent.com/Iqbalenter/assets/refs/heads/main/Instagram%20post%20-%205.png",
@@ -79,7 +81,7 @@ const WorkDetail = () => {
             
             <div className="container-md project-detail-content">
                 <button className="back-button" onClick={() => navigate(-1)}>
-                    ← Back
+                    ← Kembali
                 </button>
 
                 <div className="project-detail-wrapper">
@@ -92,13 +94,13 @@ const WorkDetail = () => {
                         <p className="project-subtitle">{experience.description}</p>
                         
                         <div className="project-section">
-                            <h3>Experience Description</h3>
+                            <h3>Deskripsi Pengalaman</h3>
                             <p>{experience.fullDescription}</p>
                         </div>
                         
                         {experience.technologies && (
                             <div className="project-section">
-                                <h3>Technology Used</h3>
+                                <h3>Teknologi</h3>
                                 <div className="tech-tags">
                                     {experience.technologies.map((tech, index) => (
                                         <span key={index} className="tech-tag">
@@ -111,7 +113,7 @@ const WorkDetail = () => {
                         
                         {experience.features && (
                             <div className="project-section">
-                                <h3>Achievements & Contributions</h3>
+                                <h3>Kontribusi</h3>
                                 <ul className="features-list">
                                     {experience.features.map((feature, index) => (
                                         <li key={index}>{feature}</li>
@@ -121,16 +123,18 @@ const WorkDetail = () => {
                         )}
                         
                         <div className="project-meta">
+                            {experience.location && <div className="meta-item"><h4>Lokasi</h4><p>{experience.location}</p></div>}
+                            {experience.employmentType && <div className="meta-item"><h4>Jenis pekerjaan</h4><p>{experience.employmentType}</p></div>}
                             {experience.duration && (
                                 <div className="meta-item">
-                                    <h4>Duration</h4>
+                                    <h4>Periode</h4>
                                     <p>{experience.duration}</p>
                                 </div>
                             )}
                             
                             {experience.role && (
                                 <div className="meta-item">
-                                    <h4>Role</h4>
+                                    <h4>Posisi</h4>
                                     <p>{experience.role}</p>
                                 </div>
                             )}

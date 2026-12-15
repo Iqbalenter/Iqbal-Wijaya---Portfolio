@@ -34,6 +34,13 @@
     height: 600px;
 }
 
+.work-content .click-hint {
+    color: #9adac8;
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
 .work-content .cards .cards-body {
     margin-top: 20px;
 }

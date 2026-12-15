@@ -1,3 +1,4 @@
+import { workExperiences } from "../../../data/workExperiences";
 import Image from "../../Elements/Image/Index";
 import { useNavigate } from "react-router-dom";
 
@@ -5,6 +6,7 @@ const WorkContent = () => {
     const navigate = useNavigate();
 
     const experience = [
+        ...workExperiences,
         {
             id: 1,
             image: "https://raw.githubusercontent.com/Iqbalenter/assets/refs/heads/main/Instagram%20post%20-%205.png",
@@ -70,7 +72,7 @@ const WorkContent = () => {
                             <div className="cards-body">
                                 <h5>{item.title}</h5>
                                 <p>{item.description}</p>
-                                <span className="click-hint">Clikc For detail</span>
+                                <span className="click-hint">Lihat detail</span>
                             </div>
                         </div>
                     </div>
