@@ -2,6 +2,7 @@ import Image from "../../Elements/Image/Index";
 import { useState, useEffect, useRef, useCallback } from "react";
 import { useNavigate } from "react-router-dom";
 import useResponsiveVisibleCount from "../../../hooks/useResponsiveVisibleCount";
+import { workExperiences } from "../../../data/workExperiences";
 
 const Experience = () => {
   // Konfigurasi tampilan - responsive
@@ -117,6 +118,7 @@ const Experience = () => {
       liveUrl: "https://rezekipotret.com",
       githubUrl: "https://github.com/yourusername/rezeki-potret",
     },
+    ...workExperiences,
   ];
 
   const isLoopable = experiences.length > visibleCount;
@@ -177,7 +179,7 @@ const Experience = () => {
 
     // Hanya navigate jika ini adalah tap singkat dengan movement minimal
     if (timeDiff < 500 && distance < 10) {
-      navigate(`/projects/${project.id}`);
+      navigate(project.isWork ? `/work/${project.id}` : `/projects/${project.id}`);
     }
   };
 
@@ -503,7 +505,7 @@ const Experience = () => {
     <div className="experience">
       <div className="experience-header">
         <div className="experience-title">
-          <h1>Projects</h1>
+          <h1>Work &amp; Project</h1>
         </div>
         {isLoopable && (
           <div className="carousel-controls">

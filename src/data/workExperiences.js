@@ -1,6 +1,7 @@
 export const workExperiences = [
     {
         "id": 3,
+        "isWork": true,
         "title": "Seakun",
         "image": "/seakun.jpg",
         "alt": "Seakun",
@@ -29,6 +30,7 @@ export const workExperiences = [
     },
     {
         "id": 4,
+        "isWork": true,
         "title": "Rekafin",
         "image": "/rekafin.jpg",
         "alt": "Rekafin",
